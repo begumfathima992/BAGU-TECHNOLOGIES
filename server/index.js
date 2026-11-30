@@ -6,9 +6,11 @@ import rateLimit from "express-rate-limit";
 import nodemailer from "nodemailer";
 
 const app = express();
-const port = Number(process.env.PORT) || 4000;
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
-  .split(",").map((origin) => origin.trim()).filter(Boolean);
+const PORT = Number(process.env.PORT) || 5000;
+const allowedOrigins = [
+  ...(process.env.CLIENT_URL || "").split(","),
+  "http://localhost:5173"
+].map((origin) => origin.trim()).filter(Boolean);
 
 app.disable("x-powered-by");
 app.use(helmet());
@@ -111,4 +113,4 @@ app.use((error, _req, res, _next) => {
   return res.status(500).json({ error: "An unexpected server error occurred." });
 });
 
-app.listen(port, () => console.log(`Bagu Technologies API listening on port ${port}`));
+app.listen(PORT, () => console.log(`Bagu Technologies API listening on port ${PORT}`));

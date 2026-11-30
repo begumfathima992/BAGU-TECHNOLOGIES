@@ -11,6 +11,7 @@ npm install
 npm install --prefix client
 npm install --prefix server
 cp .env.example server/.env
+cp client/.env.example client/.env
 ```
 
 Set SMTP credentials and the destination inbox in `server/.env`, then run:
@@ -19,7 +20,7 @@ Set SMTP credentials and the destination inbox in `server/.env`, then run:
 npm run dev
 ```
 
-Frontend: `http://localhost:5173`; API: `http://localhost:4000`. Vite proxies `/api` requests. Without SMTP configuration, the API responds to contact submissions with a clear `503`.
+Frontend: `http://localhost:5173`; API: `http://localhost:5000`. The client reads `VITE_API_URL` from `client/.env`; Vite proxies `/api` requests to port `5000` when the variable is unset. Without SMTP configuration, the API responds to contact submissions with a clear `503`.
 
 Run either side independently with `npm run dev --prefix client` or `npm run dev --prefix server`. Create a production client bundle with `npm run build`; start the API with `npm start --prefix server`.
 
@@ -39,7 +40,7 @@ Deploy separate services.
 - Root directory: `server`
 - Build command: `npm install`
 - Start command: `npm start`
-- Set `CLIENT_ORIGIN` to the deployed static site origin, and configure the SMTP/contact values from `.env.example`.
+- Set `CLIENT_URL` to the deployed static site origin, and configure the SMTP/contact values from `.env.example`.
 - Render supplies `PORT`. Never commit SMTP secrets.
 
 `POST /api/contact` validates contact and website-review submissions, limits each IP to five requests per 15 minutes, and sends email through Nodemailer. The API accepts the existing `name`, `email`, `phone`, `service` and `message` fields, with optional `type`, `businessName`, `website` and `companyWebsite` honeypot fields. The in-memory limiter is per instance; use a shared store if a multi-instance deployment needs globally coordinated limits.
