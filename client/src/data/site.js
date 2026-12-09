@@ -8,9 +8,9 @@ export const company = {
   address: "393 Green Street, London E13 9AU",
   addressNote: "Opposite Upton Park Station",
   mapUrl: "https://maps.google.com/?q=393+Green+Street+London+E13+9AU",
-  phone: "",          // e.g. "020 1234 5678"
-  phoneHref: "",      // e.g. "tel:+442012345678"
-  email: "",          // e.g. "hello@codexa.co.uk"
+  phone: "+44 7810 676673",
+  phoneHref: "tel:+447810676673",
+  email: "codexhq.uk@gmail.com",
   companyNumber: "",  // Companies House number, shown in the footer when set
   openingHours: "Monday to Friday, 9am–6pm",
   socials: {

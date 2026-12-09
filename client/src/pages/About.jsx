@@ -19,7 +19,7 @@ export default function About() {
     <>
       <SEO
         title="About Us"
-        description="Codexa is a London-based software development company founded by IT engineer Thareem, building websites, apps and custom software for UK businesses."
+        description="Codexa is a London-based software development company founded by Fathima, an IT engineer with 9 years of experience, building websites, apps and custom software for UK businesses."
       />
       <PageHero
         breadcrumbs={[{ label: "About" }]}
@@ -33,14 +33,14 @@ export default function About() {
           <Reveal>
             <span className="eyebrow">Our story</span>
             <h2 id="story-heading">Practical engineering for the way businesses really work</h2>
-            <p className="lead">Codexa was founded by Thareem, an IT engineer focused on practical digital solutions that fit how a business actually operates.</p>
+            <p className="lead">Codexa was founded by Fathima, an IT engineer with 9 years of experience in the IT industry, focused on practical digital solutions that fit how a business actually operates.</p>
             <p>Today we design and build business websites, online stores, mobile apps, custom business systems and the cloud infrastructure behind them, all from one team based on Green Street in East London.</p>
             <p>Every engagement starts by understanding the problem, agreeing a useful scope and a clear price, and then delivering in visible stages. We focus on dependable solutions, open communication and support long after go-live.</p>
             <div className="founder-card">
-              <span className="founder-avatar" aria-hidden="true">T</span>
+              <span className="founder-avatar" aria-hidden="true">F</span>
               <div>
-                <strong>Thareem</strong>
-                <span>Founder &amp; IT Engineer, Codexa</span>
+                <strong>Fathima</strong>
+                <span>Founder &amp; IT Engineer · 9 years of IT experience</span>
               </div>
             </div>
           </Reveal>
