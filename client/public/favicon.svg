@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#241832"/>
-  <path d="M17 8h15c10 0 16 5 16 13 0 5-3 9-8 11 6 1 10 5 10 11 0 9-7 14-18 14H17zm13 19c5 0 8-2 8-6s-3-6-8-6h-3v12zm2 21c5 0 8-2 8-6s-3-6-8-6h-5v12z" fill="#fff"/>
-  <circle cx="49" cy="49" r="6" fill="#c5a5f5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <title>Codexa</title>
+  <rect width="40" height="40" rx="10" fill="#F97316"/>
+  <path d="M25.5 13.6A9 9 0 1 0 25.5 26.4" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="28.4" cy="20" r="2.6" fill="#fff"/>
 </svg>

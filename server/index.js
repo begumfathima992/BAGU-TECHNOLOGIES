@@ -113,4 +113,4 @@ app.use((error, _req, res, _next) => {
   return res.status(500).json({ error: "An unexpected server error occurred." });
 });
 
-app.listen(PORT, () => console.log(`Bagu Technologies API listening on port ${PORT}`));
+app.listen(PORT, () => console.log(`Codexa API listening on port ${PORT}`));

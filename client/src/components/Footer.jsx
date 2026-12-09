@@ -1,31 +1,85 @@
-import { ArrowUpRight, Facebook, Instagram, Linkedin, MapPin, Phone, Clock3, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import { company } from "../data/site.js";
+import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa6";
 import Logo from "./Logo.jsx";
-import { serviceMenuGroups } from "../data/services.js";
+import { company } from "../data/site.js";
+import { services } from "../data/services.js";
+
+const socialIcons = [
+  ["instagram", "Instagram", FaInstagram],
+  ["tiktok", "TikTok", FaTiktok],
+  ["facebook", "Facebook", FaFacebookF],
+  ["linkedin", "LinkedIn", FaLinkedinIn]
+];
+
+const quickLinks = [
+  ["About us", "/about"],
+  ["Portfolio", "/portfolio"],
+  ["Industries", "/industries"],
+  ["Free website score", "/tools/website-score"],
+  ["Contact", "/contact"]
+];
 
 export default function Footer() {
+  const socials = socialIcons.filter(([key]) => company.socials[key]);
   return (
-    <footer className="site-footer"><div className="container">
-      <div className="footer-main">
-        <div className="footer-brand"><Logo /><p>Software engineering and digital products for ambitious organisations. Based in London, working across the UK.</p>
-          <p className="footer-address"><MapPin size={16} />{company.address}</p>
-          <p className="footer-hours"><Clock3 size={16} />{company.openingHours}</p>
-          {company.phoneHref && <a className="footer-contact-link" href={company.phoneHref}><Phone size={16} />{company.phone}</a>}
-          {!company.phoneHref && <p className="footer-contact-link"><Phone size={16} />{company.phone}</p>}
-          {company.emailHref ? <a className="footer-contact-link" href={company.emailHref}><Mail size={16} />{company.email}</a> : <p className="footer-contact-link"><Mail size={16} />{company.email}</p>}
-          <div className="social-links" aria-label="Social media">
-            <a href={company.socials.Instagram} aria-label="Instagram" target="_blank" rel="noreferrer"><Instagram size={18} /></a>
-            <a href={company.socials.TikTok} aria-label="TikTok" target="_blank" rel="noreferrer"><span className="tiktok-mark">♪</span></a>
-            <a href={company.socials.Facebook} aria-label="Facebook" target="_blank" rel="noreferrer"><Facebook size={18} /></a>
-            <a href={company.socials.LinkedIn} aria-label="LinkedIn" target="_blank" rel="noreferrer"><Linkedin size={18} /></a>
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-about">
+            <Logo />
+            <p>{company.legalName} designs and builds websites, mobile apps and custom software for growing businesses across the UK.</p>
+            {socials.length > 0 && (
+              <ul className="social-list" aria-label="Social media">
+                {socials.map(([key, label, SocialIcon]) => (
+                  <li key={key}>
+                    <a href={company.socials[key]} target="_blank" rel="noopener noreferrer" aria-label={`${company.name} on ${label}`}>
+                      <SocialIcon size={17} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <nav aria-labelledby="footer-services">
+            <h2 className="footer-heading" id="footer-services">Services</h2>
+            <ul className="footer-links">
+              {services.map((service) => (
+                <li key={service.slug}><Link to={`/services/${service.slug}`}>{service.title}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-quick">
+            <h2 className="footer-heading" id="footer-quick">Quick links</h2>
+            <ul className="footer-links">
+              {quickLinks.map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="footer-heading">Contact</h2>
+            <address>
+              <ul className="footer-contact">
+                <li><MapPin size={17} aria-hidden="true" /><a href={company.mapUrl} target="_blank" rel="noopener noreferrer">{company.address}</a></li>
+                {company.phone && <li><Phone size={17} aria-hidden="true" /><a href={company.phoneHref || undefined}>{company.phone}</a></li>}
+                {company.email && <li><Mail size={17} aria-hidden="true" /><a href={`mailto:${company.email}`}>{company.email}</a></li>}
+                <li><Clock3 size={17} aria-hidden="true" /><span>{company.openingHours}</span></li>
+              </ul>
+            </address>
           </div>
         </div>
-        <nav className="footer-col" aria-label="Services"><h2>Services</h2>{serviceMenuGroups.map((service) => <Link key={service.key || service.title} to={service.path}>{service.title}</Link>)}<Link to="/services">All services</Link></nav>
-        <nav className="footer-col" aria-label="Explore"><h2>Explore</h2><Link to="/industries">Industries</Link><Link to="/our-work?view=projects">Projects</Link><Link to="/our-work?view=products">Ready-made products</Link><Link to="/about">About us</Link><Link to="/contact">Contact</Link></nav>
-        <nav className="footer-col" aria-label="Legal"><h2>Legal</h2><Link to="/privacy">Privacy policy</Link><Link to="/cookies">Cookie policy</Link><Link to="/terms">Terms</Link><Link to="/tools/website-score">Website score</Link></nav>
+
+        <div className="footer-bottom">
+          <p>© 2026 {company.name}. All rights reserved.{company.companyNumber && ` ${company.legalName} · Company no. ${company.companyNumber}`}</p>
+          <ul className="footer-legal">
+            <li><Link to="/privacy">Privacy policy</Link></li>
+            <li><Link to="/cookies">Cookie policy</Link></li>
+            <li><Link to="/terms">Terms</Link></li>
+          </ul>
+        </div>
       </div>
-      <div className="footer-bottom"><p>© 2026 Bagu Technologies Limited. All rights reserved.</p><span>{company.address}</span></div>
-    </div></footer>
+    </footer>
   );
 }

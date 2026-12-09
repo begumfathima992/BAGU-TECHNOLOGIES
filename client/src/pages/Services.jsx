@@ -1,36 +1,60 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Cloud, Code2, Globe2, Smartphone, Sparkles } from "lucide-react";
-import { FadeIn } from "../App.jsx";
-import CTA from "../components/CTA.jsx";
-import PageHero from "../components/PageHero.jsx";
+import { ArrowRight, Check } from "lucide-react";
 import SEO from "../components/SEO.jsx";
+import PageHero from "../components/PageHero.jsx";
+import { Reveal } from "../components/motion.jsx";
+import { Icon } from "../components/icons.jsx";
+import { Mockup, isPhoneMockup } from "../components/Mockups.jsx";
+import ProcessSection from "../components/sections/ProcessSection.jsx";
+import TechStack from "../components/sections/TechStack.jsx";
+import CTABanner from "../components/sections/CTABanner.jsx";
 import { services } from "../data/services.js";
 
-const visuals = {
-  websites: { icon: Globe2, label: "Websites", detail: "A clearer online presence, designed to turn interest into action." },
-  "mobile-apps": { icon: Smartphone, label: "Mobile apps", detail: "Useful iOS and Android experiences your customers can return to." },
-  "social-media": { icon: Sparkles, label: "Social media", detail: "A consistent and considered presence across the right channels." },
-  software: { icon: Code2, label: "Software & systems", detail: "Purpose-built tools for your customers, people and processes." }
-};
-
 export default function Services() {
-  return <>
-    <SEO title="Services" description="Explore website design and development, mobile applications, social media support and custom software from Bagu Technologies." />
-    <PageHero eyebrow="What we do" title="Digital solutions that help your business move forward." text="From a stronger website to a system that simplifies everyday work, we bring strategy, design and engineering together around your goals." />
-    <section className="service-overview section-pad"><div className="container">
-      <div className="service-overview-grid">{services.map((service, index) => {
-        const visual = visuals[service.key];
-        const Icon = visual.icon;
-        return <FadeIn key={service.key}><article className="service-overview-card">
-          <div className={`service-overview-art overview-art-${service.mockup}`}><span className="overview-art-orbit" /><span className="overview-art-icon"><Icon size={34} /></span><span className="overview-art-index">{String(index + 1).padStart(2, "0")}</span></div>
-          <div className="service-overview-copy"><span className="eyebrow">{visual.label}</span><h2>{service.heroTitle}</h2><p>{visual.detail}</p><Link className="text-link" to={service.route}>Explore this service <ArrowUpRight size={17} /></Link></div>
-        </article></FadeIn>;
-      })}</div>
-    </div></section>
-    <section className="services-platforms section-pad section-tint"><div className="container platforms-layout">
-      <div><span className="eyebrow">Technology that fits</span><h2>Considered choices. Built for your next stage.</h2><p>We work with modern, proven tools and choose an approach that suits your customers, operations and long-term plans.</p></div>
-      <div className="platform-list"><span><Globe2 />Responsive websites</span><span><Smartphone />iOS & Android</span><span><Cloud />Cloud deployment</span></div>
-    </div></section>
-    <CTA />
-  </>;
+  return (
+    <>
+      <SEO
+        title="Services"
+        description="Web development, mobile app development, custom software, e-commerce, cloud hosting and social media management from Codexa, a London software company."
+      />
+      <PageHero
+        breadcrumbs={[{ label: "Services" }]}
+        eyebrow="Our services"
+        title="End-to-end digital services for growing businesses"
+        text="From a new website to a complete business platform, we plan, design, build, host and support the technology your business depends on."
+        actions={<Link to="/contact" className="btn btn--primary">Get a Free Quote <ArrowRight size={18} /></Link>}
+      />
+
+      <section className="section" aria-label="Service details">
+        <div className="container service-rows">
+          {services.map((service) => (
+            <article className="service-row" key={service.slug} id={service.slug}>
+              <Reveal className="service-row-visual">
+                <div className={`visual-panel ${isPhoneMockup(service.visual) ? "visual-panel--phone" : ""}`}>
+                  <Mockup type={service.visual} />
+                </div>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <span className="icon-box"><Icon name={service.icon} size={26} /></span>
+                <h2>{service.title}</h2>
+                <p className="lead">{service.short}</p>
+                <ul className="check-list">
+                  {service.features.map((feature) => <li key={feature}><Check size={18} aria-hidden="true" />{feature}</li>)}
+                </ul>
+                <div className="hero-actions">
+                  <Link to={`/services/${service.slug}`} className="btn btn--outline">
+                    Learn more<span className="sr-only"> about {service.title}</span> <ArrowRight size={18} />
+                  </Link>
+                </div>
+              </Reveal>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <ProcessSection />
+      <TechStack />
+      <CTABanner />
+    </>
+  );
 }
